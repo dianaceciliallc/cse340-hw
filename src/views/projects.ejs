@@ -1,15 +1,40 @@
 <%- include('partials/header') %>
 <main>
     <h1><%= title %></h1>
-    <ul>
+    <ul class="project-card-grid">
         <% projects.forEach(project => { %>
-            <li>
-                <a href="/project/<%= project.project_id %>"><%= project.title %></a>
-                - <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
-                (<%= project.project_date %>)
+            <%
+                const projectDate = new Date(project.project_date);
+                const formattedProjectDate = projectDate.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    timeZone: 'UTC'
+                });
+            %>
+            <li class="project-card">
+                <h2 class="project-card-title">
+                    <a href="/project/<%= project.project_id %>"><%= project.title %></a>
+                </h2>
+                <dl class="project-card-info">
+                    <div class="project-card-row">
+                        <dt class="project-card-label">Organization</dt>
+                        <dd><a class="project-organization-link" href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></dd>
+                    </div>
+                    <div class="project-card-row">
+                        <dt class="project-card-label">Date</dt>
+                        <dd><time datetime="<%= projectDate.toISOString().slice(0, 10) %>"><%= formattedProjectDate %></time></dd>
+                    </div>
+                    <div class="project-card-row">
+                        <dt class="project-card-label">Location</dt>
+                        <dd><%= project.location %></dd>
+                    </div>
+                </dl>
             </li>
         <% }); %>
     </ul>
-    <p><a href="/new-project">Add a New Service Project</a></p>
+    <div class="projects-actions">
+        <a class="action-link" href="/new-project">Add a New Service Project <span aria-hidden="true">→</span></a>
+    </div>
 </main>
 <%- include('partials/footer') %>

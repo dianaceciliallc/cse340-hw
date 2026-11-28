@@ -1,10 +1,18 @@
 <%- include('partials/header') %>
-<main>
-    <h1><%= title %></h1>
-    <h2>Welcome to the CSE 340 Service Network!</h2>
-        <p>Our mission is to promote service across the world by connecting volunteers with service opportunities in
-            their community.</p>
-
-        <img class="main-logo" src="images/cse340-service-network.png" alt="CSE 340 Service Network Logo">
+<main class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+            <p class="eyebrow">CSE 340 · SERVICE NETWORK</p>
+            <h1 id="home-title">Find a way to serve <span>in your community.</span></h1>
+            <p>We connect volunteers with local service opportunities and the organizations making a difference.</p>
+            <div class="home-actions">
+                <a class="action-link" href="/projects">Explore projects <span aria-hidden="true">→</span></a>
+                <a class="home-secondary-link" href="/organizations">Meet our partners</a>
+            </div>
+        </div>
+        <div class="home-hero-visual">
+            <img class="main-logo" src="/images/cse340-service-network.png" alt="Illustration of the CSE 340 Service Network">
+        </div>
+    </section>
 </main>
 <%- include('partials/footer') %>

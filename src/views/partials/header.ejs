@@ -7,12 +7,15 @@
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
-    <nav>
+    <nav aria-label="Primary navigation">
+        <% const isOrganizationsPage = currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/') || currentPath.startsWith('/edit-organization/'); %>
+        <% const isProjectsPage = currentPath === '/projects' || currentPath === '/new-project' || currentPath.startsWith('/project/') || currentPath.startsWith('/edit-project/') || currentPath.startsWith('/assign-categories/'); %>
+        <% const isCategoriesPage = currentPath === '/categories' || currentPath === '/new-category' || currentPath.startsWith('/category/') || currentPath.startsWith('/edit-category/'); %>
         <ul>
             <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>" <% if (currentPath === '/') { %>aria-current="page"<% } %>>Home</a></li>
-            <li><a href="/organizations" class="<%= currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/') ? 'active' : '' %>" <% if (currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/')) { %>aria-current="page"<% } %>>Organizations</a></li>
-            <li><a href="/projects" class="<%= currentPath === '/projects' || currentPath.startsWith('/project/') ? 'active' : '' %>" <% if (currentPath === '/projects' || currentPath.startsWith('/project/')) { %>aria-current="page"<% } %>>Projects</a></li>
-            <li><a href="/categories" class="<%= currentPath === '/categories' || currentPath.startsWith('/category/') ? 'active' : '' %>" <% if (currentPath === '/categories' || currentPath.startsWith('/category/')) { %>aria-current="page"<% } %>>Categories</a></li>
+            <li><a href="/organizations" class="<%= isOrganizationsPage ? 'active' : '' %>" <% if (isOrganizationsPage) { %>aria-current="page"<% } %>>Organizations</a></li>
+            <li><a href="/projects" class="<%= isProjectsPage ? 'active' : '' %>" <% if (isProjectsPage) { %>aria-current="page"<% } %>>Projects</a></li>
+            <li><a href="/categories" class="<%= isCategoriesPage ? 'active' : '' %>" <% if (isCategoriesPage) { %>aria-current="page"<% } %>>Categories</a></li>
         </ul>
     </nav>
 

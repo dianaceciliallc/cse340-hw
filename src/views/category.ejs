@@ -19,6 +19,6 @@
     <% } else { %>
         <p>Category not found.</p>
     <% } %>
-    <p><a href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
+    <p><a class="action-link" href="/edit-category/<%= category.category_id %>">Edit Category <span aria-hidden="true">→</span></a></p>
 </main>
 <%- include('partials/footer') %>
