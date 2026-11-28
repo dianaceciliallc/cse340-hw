@@ -22,8 +22,7 @@ async function getCategoryById(categoryId) {
       FROM categories
       WHERE category_id = $1;
     `;
-    const queryParams = [categoryId];
-    const result = await db.query(query, queryParams);
+    const result = await db.query(query, [categoryId]);
     return result.rows.length > 0 ? result.rows[0] : null;
   } catch (error) {
     console.error('Error fetching category by ID:', error.message);
@@ -40,8 +39,7 @@ async function getCategoriesByProjectId(projectId) {
       WHERE pc.project_id = $1
       ORDER BY c.category_name ASC;
     `;
-    const queryParams = [projectId];
-    const result = await db.query(query, queryParams);
+    const result = await db.query(query, [projectId]);
     return result.rows;
   } catch (error) {
     console.error('Error fetching categories by project ID:', error.message);
@@ -49,8 +47,29 @@ async function getCategoriesByProjectId(projectId) {
   }
 }
 
+const assignCategoryToProject = async (categoryId, projectId) => {
+  const query = `
+    INSERT INTO project_categories (category_id, project_id)
+    VALUES ($1, $2);
+  `;
+  await db.query(query, [categoryId, projectId]);
+};
+
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+  const deleteQuery = `
+    DELETE FROM project_categories
+    WHERE project_id = $1;
+  `;
+  await db.query(deleteQuery, [projectId]);
+
+  for (const categoryId of categoryIds) {
+    await assignCategoryToProject(categoryId, projectId);
+  }
+};
+
 export {
   getAllCategories,
   getCategoryById,
-  getCategoriesByProjectId
+  getCategoriesByProjectId,
+  updateCategoryAssignments
 };

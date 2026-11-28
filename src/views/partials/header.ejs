@@ -9,9 +9,20 @@
 <body>
     <nav>
         <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/organizations">Organizations</a></li>
-            <li><a href="/projects">Projects</a></li>
-            <li><a href="/categories">Categories</a></li>
+            <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>" <% if (currentPath === '/') { %>aria-current="page"<% } %>>Home</a></li>
+            <li><a href="/organizations" class="<%= currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/') ? 'active' : '' %>" <% if (currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/')) { %>aria-current="page"<% } %>>Organizations</a></li>
+            <li><a href="/projects" class="<%= currentPath === '/projects' || currentPath.startsWith('/project/') ? 'active' : '' %>" <% if (currentPath === '/projects' || currentPath.startsWith('/project/')) { %>aria-current="page"<% } %>>Projects</a></li>
+            <li><a href="/categories" class="<%= currentPath === '/categories' || currentPath.startsWith('/category/') ? 'active' : '' %>" <% if (currentPath === '/categories' || currentPath.startsWith('/category/')) { %>aria-current="page"<% } %>>Categories</a></li>
         </ul>
     </nav>
+
+    <% const messages = flash(); %>
+    <% Object.keys(messages).forEach(type => { %>
+        <% if (messages[type].length > 0) { %>
+            <div class="alert <%= type %>" role="<%= type === 'error' ? 'alert' : 'status' %>">
+                <% messages[type].forEach(msg => { %>
+                    <p><%= msg %></p>
+                <% }); %>
+            </div>
+        <% } %>
+    <% }); %>
