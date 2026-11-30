@@ -1,5 +1,5 @@
 <%- include('partials/header') %>
-<main>
+<main class="project-detail">
     <h1><%= title %></h1>
     <h2><%= project.title %></h2>
     <p><%= project.description %></p>
@@ -12,7 +12,7 @@
     <div>
         <strong>Categories:</strong>
         <% if (categories && categories.length > 0) { %>
-            <ul>
+            <ul class="category-tags">
                 <% categories.forEach(category => { %>
                     <li>
                         <a href="/category/<%= category.category_id %>"><%= category.category_name %></a>
@@ -23,7 +23,9 @@
             <span>None</span>
         <% } %>
     </div>
-    <p><a class="action-link" href="/assign-categories/<%= project.project_id %>">Edit Categories <span aria-hidden="true">→</span></a></p>
-    <p><a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project <span aria-hidden="true">→</span></a></p>
+    <div class="detail-actions">
+        <a class="action-link" href="/assign-categories/<%= project.project_id %>">Edit Categories <span aria-hidden="true">→</span></a>
+        <a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project <span aria-hidden="true">→</span></a>
+    </div>
 </main>
 <%- include('partials/footer') %>
