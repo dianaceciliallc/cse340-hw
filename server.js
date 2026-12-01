@@ -40,13 +40,6 @@ app.use((req, res, next) => {
     next(); // Pass control to the next middleware or route
 });
 
-// Middleware to make NODE_ENV available to all templates
-app.use((req, res, next) => {
-    res.locals.NODE_ENV = NODE_ENV;
-    res.locals.currentPath = req.path;
-    next();
-});
-
 // Allow Express to receive and process common POST data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -58,6 +51,14 @@ app.use(session({
     saveUninitialized: true,
     cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
 }));
+
+// Middleware to make NODE_ENV, currentPath, and login state available to all templates
+app.use((req, res, next) => {
+    res.locals.isLoggedIn = Boolean(req.session && req.session.user);
+    res.locals.NODE_ENV = NODE_ENV;
+    res.locals.currentPath = req.path;
+    next();
+});
 
 // Use flash message middleware
 app.use(flash);

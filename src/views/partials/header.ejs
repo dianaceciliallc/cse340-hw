@@ -1,31 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= title %></title>
+    <title>
+        <%= title %>
+    </title>
     <link rel="stylesheet" href="/css/main.css">
 </head>
+
 <body>
     <nav aria-label="Primary navigation">
-        <% const isOrganizationsPage = currentPath === '/organizations' || currentPath === '/new-organization' || currentPath.startsWith('/organization/') || currentPath.startsWith('/edit-organization/'); %>
-        <% const isProjectsPage = currentPath === '/projects' || currentPath === '/new-project' || currentPath.startsWith('/project/') || currentPath.startsWith('/edit-project/') || currentPath.startsWith('/assign-categories/'); %>
-        <% const isCategoriesPage = currentPath === '/categories' || currentPath === '/new-category' || currentPath.startsWith('/category/') || currentPath.startsWith('/edit-category/'); %>
-        <ul>
-            <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>" <% if (currentPath === '/') { %>aria-current="page"<% } %>>Home</a></li>
-            <li><a href="/organizations" class="<%= isOrganizationsPage ? 'active' : '' %>" <% if (isOrganizationsPage) { %>aria-current="page"<% } %>>Organizations</a></li>
-            <li><a href="/projects" class="<%= isProjectsPage ? 'active' : '' %>" <% if (isProjectsPage) { %>aria-current="page"<% } %>>Projects</a></li>
-            <li><a href="/categories" class="<%= isCategoriesPage ? 'active' : '' %>" <% if (isCategoriesPage) { %>aria-current="page"<% } %>>Categories</a></li>
-        </ul>
+        <% const isOrganizationsPage=currentPath==='/organizations' || currentPath==='/new-organization' ||
+            currentPath.startsWith('/organization/') || currentPath.startsWith('/edit-organization/'); %>
+            <% const isProjectsPage=currentPath==='/projects' || currentPath==='/new-project' ||
+                currentPath.startsWith('/project/') || currentPath.startsWith('/edit-project/') ||
+                currentPath.startsWith('/assign-categories/'); %>
+                <% const isCategoriesPage=currentPath==='/categories' || currentPath==='/new-category' ||
+                    currentPath.startsWith('/category/') || currentPath.startsWith('/edit-category/'); %>
+                    <ul>
+                        <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>" <% if (currentPath==='/' ) {
+                                %>aria-current="page"<% } %>>Home</a></li>
+                        <li><a href="/organizations" class="<%= isOrganizationsPage ? 'active' : '' %>" <% if
+                                (isOrganizationsPage) { %>aria-current="page"<% } %>>Organizations</a></li>
+                        <li><a href="/projects" class="<%= isProjectsPage ? 'active' : '' %>" <% if (isProjectsPage) {
+                                %>aria-current="page"<% } %>>Projects</a></li>
+                        <li><a href="/categories" class="<%= isCategoriesPage ? 'active' : '' %>" <% if
+                                (isCategoriesPage) { %>aria-current="page"<% } %>>Categories</a></li>
+                        <% if (isLoggedIn) { %>
+                            <li><a href="/logout">Logout</a></li>
+                        <% } else { %>
+                            <li><a href="/register">Register</a></li>
+                            <li><a href="/login">Login</a></li>
+                        <% } %>
+                    </ul>
     </nav>
 
-    <% const messages = flash(); %>
-    <% Object.keys(messages).forEach(type => { %>
-        <% if (messages[type].length > 0) { %>
-            <div class="alert <%= type %>" role="<%= type === 'error' ? 'alert' : 'status' %>">
-                <% messages[type].forEach(msg => { %>
-                    <p><%= msg %></p>
-                <% }); %>
-            </div>
-        <% } %>
-    <% }); %>
+    <% const messages=flash(); %>
+        <% Object.keys(messages).forEach(type=> { %>
+            <% if (messages[type].length> 0) { %>
+                <div class="alert <%= type %>" role="<%= type === 'error' ? 'alert' : 'status' %>">
+                    <% messages[type].forEach(msg=> { %>
+                        <p>
+                            <%= msg %>
+                        </p>
+                        <% }); %>
+                </div>
+                <% } %>
+                    <% }); %>
