@@ -12,6 +12,10 @@
             </li>
         <% }) %>
     </ul>
-    <p><a class="action-link" href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization <span aria-hidden="true">→</span></a></p>
+    <p>
+        <% if (user && user.role_name === 'admin') { %>
+            <a class="action-link" href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization <span aria-hidden="true">→</span></a>
+        <% } %>
+    </p>
 </main>
 <%- include('partials/footer') %>

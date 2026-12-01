@@ -10,14 +10,16 @@
             </li>
         <% }); %>
     </ul>
+    <% if (user && user.role_name === 'admin') { %>
     <section class="create-organization" aria-labelledby="create-organization-title">
         <div>
             <h2 id="create-organization-title">Add your organization</h2>
             <p>Want to join our partner network? Use the form to add your organization.</p>
         </div>
-        <a class="action-link" href="/new-organization">
-            Create a new organization <span aria-hidden="true">→</span>
-        </a>
+            <a class="action-link" href="/new-organization">
+                Create a new organization <span aria-hidden="true">→</span>
+            </a>
     </section>
+    <% } %>
 </main>
 <%- include('partials/footer') %>

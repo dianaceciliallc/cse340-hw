@@ -24,8 +24,10 @@
         <% } %>
     </div>
     <div class="detail-actions">
-        <a class="action-link" href="/assign-categories/<%= project.project_id %>">Edit Categories <span aria-hidden="true">→</span></a>
-        <a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project <span aria-hidden="true">→</span></a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a class="action-link" href="/assign-categories/<%= project.project_id %>">Edit Categories <span aria-hidden="true">→</span></a>
+            <a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project <span aria-hidden="true">→</span></a>
+        <% } %>
     </div>
 </main>
 <%- include('partials/footer') %>

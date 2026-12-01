@@ -34,7 +34,9 @@
         <% }); %>
     </ul>
     <div class="projects-actions">
-        <a class="action-link" href="/new-project">Add a New Service Project <span aria-hidden="true">→</span></a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a class="action-link" href="/new-project">Add a New Service Project <span aria-hidden="true">→</span></a>
+        <% } %>
     </div>
 </main>
 <%- include('partials/footer') %>

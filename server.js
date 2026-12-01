@@ -55,6 +55,7 @@ app.use(session({
 // Middleware to make NODE_ENV, currentPath, and login state available to all templates
 app.use((req, res, next) => {
     res.locals.isLoggedIn = Boolean(req.session && req.session.user);
+    res.locals.user = req.session && req.session.user ? req.session.user : null;
     res.locals.NODE_ENV = NODE_ENV;
     res.locals.currentPath = req.path;
     next();
