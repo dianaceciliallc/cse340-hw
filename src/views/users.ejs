@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<main>
+    <h1><%= title %></h1>
+    <% if (users && users.length > 0) { %>
+        <ul>
+            <% users.forEach((registeredUser) => { %>
+                <li>
+                    <strong><%= registeredUser.name %></strong> —
+                    <span><%= registeredUser.email %></span> —
+                    <span>Role: <%= registeredUser.role_name %></span>
+                </li>
+            <% }) %>
+        </ul>
+    <% } else { %>
+        <p>No registered users found.</p>
+    <% } %>
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+</main>
+<%- include('partials/footer') %>
