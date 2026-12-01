@@ -12,10 +12,13 @@
         </div>
         <div class="home-hero-visual">
             <img class="main-logo" src="/images/cse340-service-network.png" alt="Illustration of the CSE 340 Service Network">
+            <% if (isLoggedIn) { %>
+                <div class="home-dashboard-cta">
+                    <p>Want to review your account details?</p>
+                    <a class="action-link" href="/dashboard">My Dashboard</a>
+                </div>
+            <% } %>
         </div>
     </section>
-    <% if (isLoggedIn) { %>
-        <p><a href="/dashboard">My Dashboard</a></p>
-    <% } %>
 </main>
 <%- include('partials/footer') %>

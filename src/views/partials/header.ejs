@@ -31,8 +31,10 @@
                         <% if (isLoggedIn) { %>
                             <li><a href="/logout">Logout</a></li>
                         <% } else { %>
-                            <li><a href="/register">Register</a></li>
-                            <li><a href="/login">Login</a></li>
+                            <li><a href="/register" class="<%= currentPath === '/register' ? 'active' : '' %>" <% if
+                                    (currentPath === '/register') { %>aria-current="page"<% } %>>Register</a></li>
+                            <li><a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>" <% if
+                                    (currentPath === '/login') { %>aria-current="page"<% } %>>Login</a></li>
                         <% } %>
                     </ul>
     </nav>

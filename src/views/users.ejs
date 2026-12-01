@@ -2,18 +2,31 @@
 <main>
     <h1><%= title %></h1>
     <% if (users && users.length > 0) { %>
-        <ul>
-            <% users.forEach((registeredUser) => { %>
-                <li>
-                    <strong><%= registeredUser.name %></strong> —
-                    <span><%= registeredUser.email %></span> —
-                    <span>Role: <%= registeredUser.role_name %></span>
-                </li>
-            <% }) %>
-        </ul>
+        <div class="users-table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach((registeredUser) => { %>
+                        <tr>
+                            <td><strong><%= registeredUser.name %></strong></td>
+                            <td><%= registeredUser.email %></td>
+                            <td><%= registeredUser.role_name %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
     <% } else { %>
         <p>No registered users found.</p>
     <% } %>
-    <p><a href="/dashboard">Back to Dashboard</a></p>
+    <p class="users-actions">
+        <a class="action-link users-back-link" href="/dashboard">Back to Dashboard</a>
+    </p>
 </main>
 <%- include('partials/footer') %>

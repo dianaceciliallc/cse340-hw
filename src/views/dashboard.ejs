@@ -1,12 +1,23 @@
 <%- include('partials/header') %>
-<main>
+<main class="dashboard-page">
     <h1><%= title %></h1>
-    <h2>Dashboard</h2>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
+    <div class="dashboard-profile-card">
+        <dl class="dashboard-profile-info">
+            <div class="dashboard-profile-row">
+                <dt class="dashboard-profile-label">Name</dt>
+                <dd><%= name %></dd>
+            </div>
+            <div class="dashboard-profile-row">
+                <dt class="dashboard-profile-label">Username</dt>
+                <dd><%= email %></dd>
+            </div>
+        </dl>
 
-    <% if (user && user.role_name === 'admin') { %>
-        <p><a href="/users">View Registered Users</a></p>
-    <% } %>
+        <% if (user && user.role_name === 'admin') { %>
+            <div class="dashboard-profile-actions">
+                <a class="action-link" href="/users">View Registered Users</a>
+            </div>
+        <% } %>
+    </div>
 </main>
 <%- include('partials/footer') %>
