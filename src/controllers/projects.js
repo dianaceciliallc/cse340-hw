@@ -2,7 +2,10 @@ import {
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addProjectVolunteer,
+    removeProjectVolunteer,
+    isProjectVolunteer
 } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { body, validationResult } from 'express-validator';
@@ -23,7 +26,43 @@ const showProjectDetailsPage = async (req, res) => {
     const categories = await getCategoriesByProjectId(projectId);
     const title = 'Project Details';
 
-    res.render('project', { title, project, categories });
+    let isVolunteer = false;
+    if (req.session && req.session.user) {
+        isVolunteer = await isProjectVolunteer(projectId, req.session.user.user_id);
+    }
+
+    res.render('project', { title, project, categories, isVolunteer });
+};
+
+const joinProjectVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await addProjectVolunteer(projectId, userId);
+        req.flash('success', 'You have signed up to volunteer for this project!');
+    } catch (error) {
+        console.error('Error joining project as volunteer:', error);
+        req.flash('error', 'There was an error signing up as a volunteer.');
+    }
+
+    res.redirect(`/project/${projectId}`);
+};
+
+const leaveProjectVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+    const returnTo = req.body.returnTo || `/project/${projectId}`;
+
+    try {
+        await removeProjectVolunteer(projectId, userId);
+        req.flash('success', 'You have removed yourself as a volunteer for this project.');
+    } catch (error) {
+        console.error('Error leaving project as volunteer:', error);
+        req.flash('error', 'There was an error removing your volunteer status.');
+    }
+
+    res.redirect(returnTo);
 };
 
 const projectValidation = [
@@ -121,6 +160,8 @@ const processEditProjectForm = async (req, res) => {
 export {
     showProjectsPage,
     showProjectDetailsPage,
+    joinProjectVolunteer,
+    leaveProjectVolunteer,
     showNewProjectForm,
     processNewProjectForm,
     showEditProjectForm,

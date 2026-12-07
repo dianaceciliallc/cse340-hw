@@ -173,6 +173,73 @@ const updateProject = async (projectId, title, description, location, projectDat
   }
 };
 
+async function addProjectVolunteer(projectId, userId) {
+  try {
+    const query = `
+      INSERT INTO project_volunteers (project_id, user_id)
+      VALUES ($1, $2)
+      ON CONFLICT (project_id, user_id) DO NOTHING;
+    `;
+    await db.query(query, [projectId, userId]);
+  } catch (error) {
+    console.error('Error adding project volunteer:', error.message);
+    throw error;
+  }
+}
+
+async function removeProjectVolunteer(projectId, userId) {
+  try {
+    const query = `
+      DELETE FROM project_volunteers
+      WHERE project_id = $1 AND user_id = $2;
+    `;
+    await db.query(query, [projectId, userId]);
+  } catch (error) {
+    console.error('Error removing project volunteer:', error.message);
+    throw error;
+  }
+}
+
+async function isProjectVolunteer(projectId, userId) {
+  try {
+    const query = `
+      SELECT 1
+      FROM project_volunteers
+      WHERE project_id = $1 AND user_id = $2;
+    `;
+    const result = await db.query(query, [projectId, userId]);
+    return result.rowCount > 0;
+  } catch (error) {
+    console.error('Error checking project volunteer status:', error.message);
+    throw error;
+  }
+}
+
+async function getProjectsByVolunteerId(userId) {
+  try {
+    const query = `
+      SELECT
+        p.project_id,
+        p.organization_id,
+        p.title,
+        p.description,
+        p.location,
+        p.project_date,
+        o.name AS organization_name
+      FROM service_projects p
+      JOIN project_volunteers pv ON p.project_id = pv.project_id
+      JOIN organization o ON p.organization_id = o.organization_id
+      WHERE pv.user_id = $1
+      ORDER BY p.project_date ASC;
+    `;
+    const result = await db.query(query, [userId]);
+    return result.rows;
+  } catch (error) {
+    console.error('Error fetching volunteer projects:', error.message);
+    throw error;
+  }
+}
+
 export {
   getAllProjects,
   getProjectsByOrganizationId,
@@ -180,5 +247,9 @@ export {
   getProjectDetails,
   getProjectsByCategoryId,
   createProject,
-  updateProject
+  updateProject,
+  addProjectVolunteer,
+  removeProjectVolunteer,
+  isProjectVolunteer,
+  getProjectsByVolunteerId
 };

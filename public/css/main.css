@@ -18,6 +18,8 @@
   --category-tone-5: #eb967f;
   --category-tone-6: #c1a8e4;
   --category-tone-7: #ee83ad;
+  --volunteer-button: #c9e8a4;
+  --volunteer-button-hover: #a8d27b;
   --secondary-accent: #705083;
   --secondary-accent-soft: #f5eef8;
   --accent-dark: #2a2925;
@@ -144,12 +146,106 @@ main {
   flex-direction: column;
 }
 
+.project-detail > h1 {
+  margin-bottom: 1rem;
+}
+
+.project-info-card {
+  display: flex;
+  width: min(100%, 56rem);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  background: var(--paper);
+  box-shadow: 0 10px 26px rgb(23 36 59 / 5%);
+}
+
+.project-info-card > h2 {
+  margin-top: 0;
+}
+
+.project-info-card > p {
+  margin-bottom: 0.85rem;
+}
+
+.project-info-card > div {
+  margin-top: 0.35rem;
+}
+
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
-  margin-top: auto;
-  padding-top: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.volunteer-section {
+  margin-top: 1.25rem;
+}
+
+.volunteer-section p {
+  width: fit-content;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.detail-actions form {
+  margin: 0;
+}
+
+.detail-actions button {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.detail-actions form[action$="/volunteer"] button {
+  border-color: var(--volunteer-button);
+  background: var(--volunteer-button);
+}
+
+.detail-actions form[action$="/volunteer"] button:hover {
+  border-color: var(--volunteer-button-hover);
+  background: var(--volunteer-button-hover);
+}
+
+.detail-actions form[action$="/unvolunteer"] button {
+  border-color: var(--category-tone-4);
+  background: var(--category-tone-4);
+}
+
+.detail-actions form[action$="/unvolunteer"] button:hover {
+  border-color: var(--category-tone-7);
+  background: var(--category-tone-7);
+}
+
+.detail-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.detail-actions button:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: 3px;
 }
 
 main h1 {
@@ -264,6 +360,86 @@ main h3 {
   color: var(--paper);
   border-color: var(--edit-button-hover);
   background: var(--edit-button-hover);
+}
+
+.dashboard-volunteer-projects {
+  max-width: 56rem;
+  margin-top: 2rem;
+}
+
+.dashboard-volunteer-projects h2 {
+  margin: 0 0 1rem;
+}
+
+.dashboard-volunteer-projects ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-volunteer-projects li {
+  display: flex;
+  min-width: 0;
+  min-height: 9rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 8px 22px rgb(23 36 59 / 3%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-volunteer-projects li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgb(23 36 59 / 8%);
+}
+
+.dashboard-volunteer-projects li > a {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.dashboard-volunteer-projects li > a:hover {
+  color: var(--accent);
+}
+
+.dashboard-volunteer-projects li form {
+  margin: 0;
+}
+
+.dashboard-volunteer-projects li button {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--category-tone-4);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--category-tone-4);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-volunteer-projects li button:hover {
+  color: var(--paper);
+  border-color: var(--category-tone-7);
+  background: var(--category-tone-7);
+}
+
+.dashboard-volunteer-projects li button:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: 3px;
 }
 
 .users-table-wrapper {
@@ -741,36 +917,67 @@ main>div>ul>li {
   background: var(--surface-accent);
 }
 
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .category-tags>li {
-  background: transparent;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.category-tags>li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.category-tags>li a:hover,
+.category-tags>li a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .category-tags>li:nth-child(7n + 1) {
   border-color: var(--category-tone-1);
+  background: color-mix(in srgb, var(--category-tone-1) 28%, white);
 }
 
 .category-tags>li:nth-child(7n + 2) {
   border-color: var(--category-tone-2);
+  background: color-mix(in srgb, var(--category-tone-2) 28%, white);
 }
 
 .category-tags>li:nth-child(7n + 3) {
   border-color: var(--category-tone-3);
+  background: color-mix(in srgb, var(--category-tone-3) 36%, white);
 }
 
 .category-tags>li:nth-child(7n + 4) {
   border-color: var(--category-tone-4);
+  background: color-mix(in srgb, var(--category-tone-4) 30%, white);
 }
 
 .category-tags>li:nth-child(7n + 5) {
   border-color: var(--category-tone-5);
+  background: color-mix(in srgb, var(--category-tone-5) 28%, white);
 }
 
 .category-tags>li:nth-child(7n + 6) {
   border-color: var(--category-tone-6);
+  background: color-mix(in srgb, var(--category-tone-6) 32%, white);
 }
 
 .category-tags>li:nth-child(7n) {
   border-color: var(--category-tone-7);
+  background: color-mix(in srgb, var(--category-tone-7) 28%, white);
 }
 
 main>div>ul>li a {
@@ -952,6 +1159,11 @@ footer p {
 
   main {
     padding: clamp(1.5rem, 6vw, 2.75rem);
+  }
+
+  .project-info-card {
+    width: 100%;
+    padding: 1.25rem;
   }
 
   .create-organization {

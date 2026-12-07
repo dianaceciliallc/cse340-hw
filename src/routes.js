@@ -16,7 +16,9 @@ import {
     processNewProjectForm,
     projectValidation,
     processEditProjectForm,
-    showEditProjectForm
+    showEditProjectForm,
+    joinProjectVolunteer,
+    leaveProjectVolunteer,
 } from './controllers/projects.js';
 import { 
     showCategoriesPage,
@@ -78,6 +80,9 @@ router.get('/logout', processLogout);
 /* Protected dashboard route */
 router.get('/dashboard', requireLogin, showDashboard);
 router.get('/users', requireRole('admin'), showUsersPage);
+/* Volunteer routes */
+router.post('/project/:id/volunteer', requireLogin, joinProjectVolunteer);
+router.post('/project/:id/unvolunteer', requireLogin, leaveProjectVolunteer);
 
 // Error-handling routes
 router.get('/test-error', testErrorPage);
